@@ -44,6 +44,7 @@ CLI_PACKAGES=(
   nvtop
   ripgrep
   smartmontools
+  tmux
   trash-cli
   tree-sitter-cli
   yt-dlp
