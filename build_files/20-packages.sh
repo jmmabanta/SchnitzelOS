@@ -44,7 +44,6 @@ CLI_PACKAGES=(
   nvtop
   ripgrep
   smartmontools
-  tealdeer
   trash-cli
   tree-sitter-cli
   yt-dlp
