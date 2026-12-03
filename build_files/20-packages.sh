@@ -52,6 +52,7 @@ CLI_PACKAGES=(
 )
 
 FEDORA_PACKAGES=(
+  alacritty
   cockpit
   cockpit-files
   cockpit-podman
@@ -61,9 +62,11 @@ FEDORA_PACKAGES=(
   google-noto-sans-cjk-fonts
   kate
   libayatana-appindicator-gtk3
+  noctalia
   plasma-firewall
   sbsigntools
   twitter-twemoji-fonts
+  xdg-terminal-exec
 )
 
 DOCKER_PACKAGES=(
@@ -84,6 +87,7 @@ TERRA_PACKAGES=(
   scx-scheds
   steam
   terra-mangohud
+  umbriel-nightly
   uupd
 )
 
