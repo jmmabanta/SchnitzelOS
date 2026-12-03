@@ -12,7 +12,7 @@ RUN dnf5 install -y \
   rust
 RUN git clone --depth=1 https://github.com/sachesi/umbriel-vram-booster /src
 WORKDIR /src/daemon
-RUN cargo build --release --frozen
+RUN cargo build --release
 
 # Allow build scripts to be referenced without being copied into the final image
 FROM scratch AS ctx
