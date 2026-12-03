@@ -34,6 +34,7 @@ CLI_PACKAGES=(
   bat
   btop
   eza
+  fastfetch
   fd-find
   fzf
   lshw
@@ -43,6 +44,7 @@ CLI_PACKAGES=(
   nvtop
   ripgrep
   smartmontools
+  tealdeer
   trash-cli
   tree-sitter-cli
   yt-dlp
