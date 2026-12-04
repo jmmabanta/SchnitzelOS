@@ -85,6 +85,7 @@ TERRA_PACKAGES=(
   noctalia-greeter
   plasma-foreground-booster-dmemcg
   scx-scheds
+  scx-tools
   steam
   terra-mangohud
   umbriel-nightly
