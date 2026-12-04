@@ -84,8 +84,6 @@ TERRA_PACKAGES=(
   dmemcg-booster
   noctalia-greeter
   plasma-foreground-booster-dmemcg
-  scx-scheds
-  scx-tools
   steam
   terra-mangohud
   umbriel-nightly
@@ -162,5 +160,13 @@ dnf5 remove -y "${REMOVE[@]}"
 # From https://github.com/ublue-os/bazzite/blob/6c108d6cb377d78c5e6484787180e7a741b58b84/Containerfile#L462
 # which might have something to do with https://github.com/ublue-os/bluefin/issues/2582#issuecomment-3476538251
 sed -i "s|grub_probe\} --target=device /\`|grub_probe} --target=device /sysroot\`|g" /usr/bin/grub2-mkconfig
+
+# ========= COPR PACKAGES =========
+COPR_PREFIX="copr:copr.fedorainfracloud.org"
+dnf5 copr -y enable sirlucjan/scx-scheds-cargo
+# TODO: Remove when terra updates scx-scheds to 1.1.5
+dnf5 install -y --from-repo="${COPR_PREFIX}:sirlucjan:scx-scheds-cargo" \
+  scx-scheds
+dnf5 copr -y disable sirlucjan/scx-scheds-cargo
 
 echo "::endgroup::"
