@@ -1,5 +1,8 @@
 # ![SchnitzelOS](assets/SchnitzelOS.svg)
 
+[![Build OS](https://github.com/jmmabanta/SchnitzelOS/actions/workflows/build.yml/badge.svg)](https://github.com/jmmabanta/SchnitzelOS/actions/workflows/build.yml)
+[![Build ISO](https://github.com/jmmabanta/SchnitzelOS/actions/workflows/build-iso.yml/badge.svg)](https://github.com/jmmabanta/SchnitzelOS/releases/download/installer/SchnitzelOS-Installer.iso)
+
 This is my personal Fedora Atomic image (using
 [Universal Blue's template](https://github.com/ublue-os/image-template/))
 that I use on my desktop. I found that the other Universal Blue images
@@ -13,10 +16,12 @@ It is basically just Fedora Kinoite with:
 
 - [Codecs](https://negativo17.org/multimedia/)
 - Latest [NVIDIA Open Driver](https://negativo17.org/nvidia-driver/)
-- [Noctalia Greeter](https://github.com/noctalia-dev/noctalia-greeter)
+- [Noctalia](https://github.com/noctalia-dev/noctalia) +
+  [Umbriel](https://github.com/noctalia-dev/umbriel) +
+  [Noctalia Greeter](https://github.com/noctalia-dev/noctalia-greeter)
   - Plasma Login Manager often gives me a black screen on boot so I just
     replaced it with noctalia greeter (based on greetd).
-- Steam, Docker, and other smaller packages.
+- Steam, Homebrew, Docker, and other smaller packages.
   - For a full list, see this [script](build_files/20-packages.sh)
 
 ## Install
@@ -87,6 +92,31 @@ sudo bootc switch --enforce-container-sigpolicy ghcr.io/jmmabanta/schnitzel-os
 > Atomic distros (especially those using a different a desktop environment) may
 > cause complications.
 
+## How to Update
+
+> [!TIP]
+> JUST RESTART!
+> Every day SchnitzelOS will update in the background when your computer is
+> idle. OS updates will then be applied on the next boot. Homebrew and Flatpaks
+> can be automatically updated without restarting.
+
+If you want to trigger manual updates:
+
+- OS: `sudo bootc update` then reboot after.
+- Flatpaks: `flatpak update`
+- Homebrew: `brew update && brew upgrade`
+
+To view the changelog of an update, download the update then run
+`rpm-ostree db diff`.
+
+### Rollback
+
+If an OS update goes bad, you can revert to the previous version by selecting it
+in the boot menu. You can then also run `sudo bootc rollback` to revert to the
+previous update until the next update.
+
+For more information read [Bazzite's guide](https://docs.bazzite.gg/Installing_and_Managing_Software/Updates_Rollbacks_and_Rebasing/rolling_back_system_updates/).
+
 ## Secure Boot
 
 If you want to enable secure boot after installation, follow these steps:
@@ -117,6 +147,7 @@ If you want to automatically login, add the following to
 
 ```toml
 [initial_session]
+# If you want to autologin to Umbriel, use `start-umbriel` instead.
 command = "startplasma-wayland"
 user = "your_username_here"
 ```
