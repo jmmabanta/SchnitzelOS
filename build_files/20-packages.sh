@@ -52,13 +52,13 @@ CLI_PACKAGES=(
 )
 
 FEDORA_PACKAGES=(
-  alacritty
   cockpit
   cockpit-files
   cockpit-podman
   distrobox
   fish
   flatpak-spawn
+  foot
   google-noto-sans-cjk-fonts
   kate
   libayatana-appindicator-gtk3
