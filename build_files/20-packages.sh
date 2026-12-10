@@ -87,7 +87,7 @@ TERRA_PACKAGES=(
   scx-scheds
   steam
   terra-mangohud
-  umbriel-nightly
+  umbriel
   uupd
 )
 
