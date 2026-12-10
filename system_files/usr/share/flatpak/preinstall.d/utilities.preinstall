@@ -2,6 +2,10 @@
 Branch=stable
 IsRuntime=false
 
+[Flatpak Preinstall io.github.kolunmi.Bazaar]
+Branch=stable
+IsRuntime=false
+
 [Flatpak Preinstall it.mijorus.gearlever]
 Branch=stable
 IsRuntime=false

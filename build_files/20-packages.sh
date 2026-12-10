@@ -104,7 +104,7 @@ REMOVE=(
   kcharselect
   khelpcenter
   kwrite
-  plasma-discover-rpm-ostree
+  plasma-discover{,-libs}
   plasma-login-manager
   toolbox
   xwaylandvideobridge
