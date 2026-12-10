@@ -49,7 +49,6 @@ unblink=$'\033[25m'
 uninvert=$'\033[27m'
 unhide=$'\033[28m'
 
-# Epic's Linux setup steps, including Bazzite's kernel arguments
 REQUIREMENTS_URL="https://www.easy.ac/support/articles#linux-setup"
 # The signing keys EAC Linux v2 treats as well-known come from https://onlineservices.epicgames.com/news/introducing-easy-anti-cheat-linux-v2
 WELL_KNOWN_KEYS='Canonical Ltd\. Master Certificate Authority|Fedora Secure Boot CA|Universal Blue|Debian Secure Boot CA|openSUSE Secure Boot CA|SUSE Linux Enterprise Secure Boot CA|Rocky Linux Secure Boot Root CA|Microsoft (Corporation )?UEFI CA|AlmaLinux Secure Boot CA'
@@ -129,7 +128,7 @@ set_kargs_blocker() {
   if (( VALVE_HARDWARE )); then
     echo "This device's firmware doesn't fully support Secure Boot yet."
   elif (( ! SECURE_BOOT )); then
-    echo "Secure Boot is off, and with it off lockdown stops Bazzite's drivers, like NVIDIA's, from loading. Run 'ujust enroll-secure-boot-key', reboot, enable Secure Boot, then run this again."
+    echo "Secure Boot is off, and with it off lockdown stops SchnitzelOS's drivers, like NVIDIA's, from loading. Follow https://github.com/jmmabanta/SchnitzelOS#secure-boot, reboot, enable Secure Boot, then run this again."
   elif [[ -z $TAINTED ]] || (( TAINTED & 8192 )); then
     # Unsigned modules only load while signatures aren't enforced, and lockdown would stop them after a reboot
     echo "Unsigned kernel modules have been loaded during this boot, and lockdown would stop them from loading."
@@ -236,9 +235,9 @@ kargs_action() {
     exit 0
   fi
   rpm-ostree kargs "${KARGS_FIX[@]}" || refuse "rpm-ostree couldn't change the kernel arguments. Nothing was changed."
-  echo "Done. Reboot to apply, then run 'ujust check-anticheat' to check."
+  echo "Done. Reboot to apply, then run 'check-eacv2-reqs' to check."
   if [[ $ACTION == --set-kargs ]]; then
-    echo "If it doesn't boot, hold Shift or press Esc as it starts to open the boot menu, pick the previous entry, then run 'ujust check-anticheat --unset-kargs'."
+    echo "If it doesn't boot, hold Shift or press Esc as it starts to open the boot menu, pick the previous entry, then run 'check-eacv2-reqs --unset-kargs'."
   fi
   exit 0
 }
@@ -254,9 +253,7 @@ if (( SECURE_BOOT )); then
   pass "Secure Boot enabled"
 else
   fail "Secure Boot enabled" "Enable Secure Boot in your BIOS (mokutil says: ${SB_STATE//$'\n'/ })"
-  # Bazzite's kernel is only signed with its own key, so shim won't boot it until that key is enrolled
-  printf '     %s\n' "Before you turn it on, run 'ujust enroll-secure-boot-key' and reboot to enroll Bazzite's key, or this system won't boot."
-  printf '     %s\n' "Follow this guide to set it up: https://docs.bazzite.gg/General/Installation_Guide/secure_boot/"
+  printf '     %s\n' "Follow this guide to set it up: https://github.com/jmmabanta/SchnitzelOS#secure-boot"
 fi
 
 MOK_DIR=$(mktemp -d)
@@ -444,9 +441,8 @@ while read -r mod _; do
   MODULES=$((MODULES + 1))
   [[ $(cat "/sys/module/$mod/taint" 2>/dev/null) == *E* ]] && UNSIGNED+=("$mod")
 done </proc/modules
-# Bazzite's drivers are signed with a key that's only trusted once Secure Boot is set up, so that's the fix
 if (( ! SECURE_BOOT )); then
-  skip "Signed kernel modules" "Bazzite's drivers are only trusted with Secure Boot on. See the guide above."
+  skip "Signed kernel modules" "SchnitzelOS's drivers are only trusted with Secure Boot on. See the guide above."
 elif (( ${#UNSIGNED[@]} )); then
   fail "Signed kernel modules" "Unsigned modules loaded: ${UNSIGNED[*]}"
 elif [[ -z $TAINTED ]]; then
@@ -499,9 +495,9 @@ fi
 # 6. Kernel lockdown in exactly integrity mode, requested on the command line
 LOCKDOWN=$(sed -n 's/.*\[\(.*\)\].*/\1/p' /sys/kernel/security/lockdown 2>/dev/null)
 # With Secure Boot off the kernel ignores enrolled MOKs, and lockdown refuses modules it can't verify,
-# so Bazzite's drivers (NVIDIA's included) would stop loading
+# so SchnitzelOS's drivers (NVIDIA's included) would stop loading
 LOCKDOWN_NOTE=""
-(( SECURE_BOOT )) || LOCKDOWN_NOTE=" Set up Secure Boot first. With Secure Boot off, lockdown stops Bazzite's drivers, like NVIDIA's, from loading."
+(( SECURE_BOOT )) || LOCKDOWN_NOTE=" Set up Secure Boot first. With Secure Boot off, lockdown stops SchnitzelOS's drivers, like NVIDIA's, from loading."
 if [[ $LOCKDOWN == integrity ]] && has_karg lockdown=integrity; then
   pass "Kernel lockdown integrity mode" "Lockdown mode is 'integrity'"
 elif [[ $LOCKDOWN == integrity ]]; then
@@ -556,7 +552,7 @@ fi
 if [[ -z $(set_kargs_blocker) ]] && plan_kargs --set-kargs && (( ! ${#IOMMU_OFF[@]} )); then
   if (( ${#KARGS_FIX[@]} )); then
     echo
-    echo "To set the kernel arguments EAC needs, run ${cyan}${bold}ujust check-anticheat --set-kargs${normal}"
+    echo "To set the kernel arguments EAC needs, run ${cyan}${bold}check-eacv2-reqs --set-kargs${normal}"
   elif (( REBOOT_PENDING )); then
     echo
     echo "EAC's kernel arguments are set for the next boot. Reboot to apply them."
