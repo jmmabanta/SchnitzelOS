@@ -140,6 +140,21 @@ If you want to enable secure boot after installation, follow these steps:
    boot ready.
 1. Reboot back into bios and re-enable secure boot.
 
+To verify if you have secure boot enabled, run `mokutil --sb-state`.
+
+### Easy Anti-Cheat V2 Setup
+
+To play Easy Anti-Cheat V2 games (so far only Fortnite):
+
+1. Enable [Secure Boot](#secure-boot)
+1. Run `check-eacv2-reqs --set-kargs` to set the necessary kernel arguments then
+   reboot.
+   - To disable, run `check-eacv2-reqs --unset-kargs`
+1. Run `check-eacv2-reqs` to see if you meet all the requirements.
+1. If you are using Heroic Launcher or the Epic Games Launcher from Flatpak,
+   follow Epic's guide under ["If using Flatpak"](https://www.easy.ac/support/articles#linux-setup)
+   to install Easy Anti-Cheat V2.
+
 ## Autologin
 
 If you want to automatically login, add the following to
