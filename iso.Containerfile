@@ -68,7 +68,7 @@ RUN mkdir -p /usr/lib/image-builder/bootc && \
         "grub2:" \
         "  entries:" \
         "    - name: \"Install SchnitzelOS\"" \
-        "      linux: \"/images/pxeboot/vmlinuz inst.stage2=hd:LABEL=${ISO_LABEL} console=tty0 inst.graphical rhgb quiet\"" \
+        "      linux: \"/images/pxeboot/vmlinuz inst.stage2=hd:LABEL=${ISO_LABEL} console=tty0 inst.graphical enforcing=0 rhgb quiet\"" \
         "      initrd: \"/images/pxeboot/initrd.img\"" \
         > /usr/lib/image-builder/bootc/iso.yaml
 
