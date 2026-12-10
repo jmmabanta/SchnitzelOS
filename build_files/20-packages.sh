@@ -83,6 +83,7 @@ TERRA_PACKAGES=(
   bpftune
   cachyos-ananicy-rules
   dmemcg-booster
+  luciole
   noctalia-greeter
   plasma-foreground-booster-dmemcg
   scx-scheds
