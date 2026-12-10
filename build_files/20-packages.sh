@@ -47,6 +47,7 @@ CLI_PACKAGES=(
   tmux
   trash-cli
   tree-sitter-cli
+  wiremix
   yt-dlp
   zoxide
 )
