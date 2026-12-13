@@ -85,7 +85,6 @@ TERRA_PACKAGES=(
   dmemcg-booster
   luciole
   noctalia-greeter
-  plasma-foreground-booster-dmemcg
   scx-scheds
   steam
   terra-mangohud
@@ -156,6 +155,8 @@ dnf5 install -y \
   --from-repo="terra,terra-extras" \
   --exclude='mangohud*' \
   "${TERRA_PACKAGES[@]}"
+# Better VRAM Management for all DE's
+dnf5 swap -y --from-repo=terra-extras uresourced uresourced-dmemcg
 
 dnf5 remove -y "${REMOVE[@]}"
 
