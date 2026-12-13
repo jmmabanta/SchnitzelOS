@@ -1,0 +1,10 @@
+[include]
+files = [
+  "appearance.toml",
+  "binds.toml",
+  "general.toml",
+  "layout.toml",
+  "outputs.toml",
+  "rules.toml",
+  "scratchpads.toml"
+]

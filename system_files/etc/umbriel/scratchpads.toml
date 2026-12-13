@@ -1,0 +1,15 @@
+[[scratchpad]]
+name = "quake"
+spawn_when_empty = "foot --app-id quake"
+proportional_size = true
+
+[[scratchpad]]
+name = "hidden"
+proportional_size = true
+
+[[window_rule]]
+match.app_id = "^quake$"
+default_scratchpad = "quake"
+default_floating_size = { width = 1.0, height = 0.4 }
+default_position = { x = 0, y = 0, anchor = "top" }
+border_width = 0

@@ -1,0 +1,36 @@
+[appearance]
+prefer_no_csd = true
+border_width = 2
+corner_radius = 10
+drag_opacity = 0.75
+opaque_fullscreen = true
+
+[appearance.blur]
+enabled = true
+optimized = true
+passes = 3
+radius = 5
+noise = 0.02
+brightness = 0.9
+contrast = 0.9
+saturation = 1.1
+
+[appearance.shadow]
+enabled = true
+softness = 10
+offset_x = 2
+offset_y = 2
+
+[input.cursor]
+theme = "breeze_cursors"
+size = 24
+follows_focus = true
+hide_when_typing = true
+
+[effects.preset.slide-down]
+kind = "animation"
+shader = "effects/slide-down.glsl"
+
+[animation.scratchpad]
+effect = "slide-down"
+dim = 0

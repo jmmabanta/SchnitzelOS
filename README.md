@@ -18,6 +18,7 @@ It is basically just Fedora Kinoite with:
 - Latest [NVIDIA Open Driver](https://negativo17.org/nvidia-driver/)
 - [Noctalia](https://github.com/noctalia-dev/noctalia) +
   [Umbriel](https://github.com/noctalia-dev/umbriel) +
+  [Luciole](https://github.com/noctalia-dev/luciole) +
   [Noctalia Greeter](https://github.com/noctalia-dev/noctalia-greeter)
   - Plasma Login Manager often gives me a black screen on boot so I just
     replaced it with noctalia greeter (based on greetd).
@@ -171,6 +172,15 @@ user = "your_username_here"
 > If you keep getting nagged about KWallet being locked, you can replace it with
 > a blank password by opening KWalletManager. Do note that this
 > (obviously) impacts security.
+
+## Umbriel Configuration
+
+I've provided a default configuration for Umbriel in `/etc/umbriel`. If you want
+to change it, copy the folder into your config folder with `cp -r /etc/umbriel
+~/.config/`.
+
+Visit [Noctalia's website](https://docs.noctalia.dev/) for more information on
+how to configure Umbriel and Noctalia.
 
 ## ZSWAP
 

@@ -1,0 +1,15 @@
+[output.DP-1]
+mode = "1920x1080@144"
+position = [-1920,153]
+workspace_axis = "vertical"
+direct_scanout = true
+
+[output.DP-2]
+mode = "2560x1440@170.017"
+position = [0,0]
+focus_at_startup = true
+vrr = "fullscreen"
+tearing = true
+hdr = "off"
+workspace_axis = "vertical"
+direct_scanout = true
