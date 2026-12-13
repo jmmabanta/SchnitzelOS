@@ -6,6 +6,18 @@ IsRuntime=false
 Branch=stable
 IsRuntime=false
 
+[Flatpak Preinstall io.missioncenter.MissionCenter]
+Branch=stable
+IsRuntime=false
+
+[Flatpak Preinstall com.github.tchx84.Flatseal]
+Branch=stable
+IsRuntime=false
+
+[Flatpak Preinstall page.codeberg.libre_menu_editor.LibreMenuEditor]
+Branch=stable
+IsRuntime=false
+
 [Flatpak Preinstall it.mijorus.gearlever]
 Branch=stable
 IsRuntime=false
