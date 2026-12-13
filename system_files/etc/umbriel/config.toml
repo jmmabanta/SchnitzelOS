@@ -4,7 +4,6 @@ files = [
   "binds.toml",
   "general.toml",
   "layout.toml",
-  "outputs.toml",
   "rules.toml",
   "scratchpads.toml"
 ]
