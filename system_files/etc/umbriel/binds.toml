@@ -25,6 +25,7 @@ enabled = false
 "Mod+B" = { action = "spawn xdg-open http://", repeat = false }
 "Mod+E" = { action = "spawn luciole", repeat = false }
 "Mod+Shift+Escape" = { action = "cheatsheet-toggle", repeat = false }
+"Ctrl+Shift+Escape" = { action = "spawn flatpak run io.missioncenter.MissionCenter", repeat = false }
 "Mod+Shift+Q" = { action = "spawn noctalia msg panel-toggle session", repeat = false }
 "Mod+Q" = { action = "window-close", repeat = false }
 "Alt+Tab" = { action = "spawn noctalia msg window-switcher", repeat = false }
