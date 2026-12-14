@@ -31,6 +31,8 @@ systemctl enable ananicy-cpp.service
 
 systemctl enable dmemcg-booster-system.service
 systemctl --global enable dmemcg-booster-user.service
+systemctl enable uresourced.service
+systemctl --global enable uresourced.service
 
 systemctl enable docker.socket
 systemctl enable podman.socket
