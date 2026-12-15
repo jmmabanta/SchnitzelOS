@@ -60,7 +60,9 @@ setfattr -n user.update-interval -v "yearly" /etc/umbriel/config.toml
 
 setfattr -n user.component -v "signing-files" /etc/containers/policy.json
 setfattr -n user.component -v "signing-files" /etc/containers/registries.d/schnitzel-os.yaml
+setfattr -n user.component -v "signing-files" /etc/containers/registries.d/quay.io-fedora-remix-atomic-desktops-preview.yaml
 setfattr -n user.component -v "signing-files" /etc/pki/containers/schnitzel-os.pub
+setfattr -n user.component -v "signing-files" /etc/pki/containers/quay.io-fedora-remix-atomic-desktops-preview.pub
 setfattr -n user.update-interval -v "yearly" /etc/containers/policy.json
 
 # Additions from aurora pr 3028
