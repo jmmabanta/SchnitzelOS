@@ -218,7 +218,7 @@ ZRAM).
 1. Disable ZRAM:
 
    ```bash
-   sudo cat /dev/null > /etc/systemd/zram-generator.conf
+   sudo truncate -s 0 /etc/systemd/zram-generator.conf
    ```
 
 1. Reboot
