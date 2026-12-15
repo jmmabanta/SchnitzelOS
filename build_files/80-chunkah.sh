@@ -19,12 +19,11 @@ setfattr -n user.component -v "flatpak-preinstall" /usr/share/flatpak/preinstall
 setfattr -n user.update-interval -v "monthly" /usr/share/flatpak/preinstall.d/gaming.preinstall
 
 setfattr -n user.component -v "nvidia-tweaks" /usr/lib/systemd/system/sync-nvidia-flatpak.service
-setfattr -n user.component -v "nvidia-tweaks" /usr/lib/bootc/kargs.d/00-nvidia.toml
 setfattr -n user.component -v "nvidia-tweaks" /usr/libexec/sync-nvidia-flatpak
 setfattr -n user.update-interval -v "yearly" /usr/lib/systemd/system/sync-nvidia-flatpak.service
 
-setfattr -n user.component -v "misc-tweaks" /usr/lib/bootc/kargs.d/10-zswap.toml
-setfattr -n user.component -v "misc-tweaks" /usr/lib/bootc/kargs.d/20-plymouth.toml
+setfattr -n user.component -v "misc-tweaks" /usr/lib/bootc/kargs.d/00-zswap.toml
+setfattr -n user.component -v "misc-tweaks" /usr/lib/bootc/kargs.d/10-plymouth.toml
 setfattr -n user.component -v "misc-tweaks" /usr/lib/systemd/system/bootc-enforce-sigpolicy.service
 setfattr -n user.component -v "misc-tweaks" /usr/lib/systemd/system/bootc-update-ca-trust.service
 setfattr -n user.component -v "misc-tweaks" /usr/lib/systemd/system/bootc-update-crypto-policies.service
