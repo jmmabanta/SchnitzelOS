@@ -83,9 +83,11 @@ DOCKER_PACKAGES=(
 TERRA_PACKAGES=(
   bpfrag
   bpftune
+  cachyos-ananicy-rules
   dmemcg-booster
   luciole
   noctalia-greeter
+  scx-scheds
   steam
   terra-mangohud
   umbriel
