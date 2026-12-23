@@ -34,7 +34,6 @@ FEDORA_PACKAGES=(
   cockpit
   cockpit-files
   cockpit-podman
-  distribution-gpg-keys
   distrobox
   fish
   flatpak-spawn
@@ -46,7 +45,6 @@ FEDORA_PACKAGES=(
   noctalia
   plasma-firewall
   sbsigntools
-  speech-dispatcher-utils
   twitter-twemoji-fonts
   wiremix
   xdg-terminal-exec
