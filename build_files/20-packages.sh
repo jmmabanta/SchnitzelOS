@@ -65,6 +65,7 @@ TERRA_PACKAGES=(
   cachyos-ananicy-rules
   dmemcg-booster
   luciole
+  noctalia-greeter
   scx-scheds
   steam
   terra-mangohud
@@ -79,6 +80,7 @@ REMOVE=(
   khelpcenter
   kwrite
   plasma-discover{,-libs}
+  plasma-login-manager
   xwaylandvideobridge
 )
 

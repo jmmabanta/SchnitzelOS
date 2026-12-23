@@ -19,6 +19,9 @@ It is basically just Fedora Kinoite with:
 - [Noctalia](https://github.com/noctalia-dev/noctalia) +
   [Umbriel](https://github.com/noctalia-dev/umbriel) +
   [Luciole](https://github.com/noctalia-dev/luciole) +
+  [Noctalia Greeter](https://github.com/noctalia-dev/noctalia-greeter)
+  - Plasma Login Manager often gives me a black screen on boot so I just
+    replaced it with noctalia greeter (based on greetd).
 - Steam, Homebrew, Docker, and other smaller packages.
   - For a full list, see this [script](build_files/20-packages.sh)
 
@@ -152,6 +155,23 @@ To play Easy Anti-Cheat V2 games (so far only Fortnite):
 1. If you are using Heroic Launcher or the Epic Games Launcher from Flatpak,
    follow Epic's guide under ["If using Flatpak"](https://www.easy.ac/support/articles#linux-setup)
    to install Easy Anti-Cheat V2.
+
+## Autologin
+
+If you want to automatically login, add the following to
+`/etc/greetd/config.toml` (edit as sudo):
+
+```toml
+[initial_session]
+# If you want to autologin to Umbriel, use `start-umbriel` instead.
+command = "startplasma-wayland"
+user = "your_username_here"
+```
+
+> [!TIP]
+> If you keep getting nagged about KWallet being locked, you can replace it with
+> a blank password by opening KWalletManager. Do note that this
+> (obviously) impacts security.
 
 ## Umbriel Configuration
 
