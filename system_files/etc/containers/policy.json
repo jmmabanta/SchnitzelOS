@@ -27,10 +27,10 @@
           "signedIdentity": {"type": "matchRepository"}
         }
       ],
-      "quay.io/fedora-remix-atomic-desktops-preview": [
+      "quay.io/fedora-atomic-desktops-preview": [
         {
           "type": "sigstoreSigned",
-          "keyPath": "/etc/pki/containers/quay.io-fedora-remix-atomic-desktops-preview.pub",
+          "keyPath": "/etc/pki/containers/quay.io-fedora-atomic-desktops-preview.pub",
           "signedIdentity": {
             "type": "matchRepository"
           }

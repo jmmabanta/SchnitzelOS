@@ -76,12 +76,18 @@ TERRA_PACKAGES=(
 
 REMOVE=(
   akonadi-server{,-mysql}
+  fedora-bookmarks
+  fedora-chromium-config{,-kde}
+  fedora-third-party
+  firefox
+  firefox-langpacks
   gamemode
   kcharselect
   khelpcenter
   kwrite
   plasma-discover{,-libs}
   plasma-login-manager
+  toolbox
   xwaylandvideobridge
 )
 
