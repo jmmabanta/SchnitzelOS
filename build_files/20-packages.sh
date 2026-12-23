@@ -30,28 +30,6 @@ NEGATIVO_PACKAGES=(
   pipewire-libs-extra
 )
 
-CLI_PACKAGES=(
-  bat
-  btop
-  eza
-  fastfetch
-  fd-find
-  fzf
-  lshw
-  markdownlint-cli2
-  neovim
-  nodejs-npm
-  nvtop
-  ripgrep
-  smartmontools
-  tmux
-  trash-cli
-  tree-sitter-cli
-  wiremix
-  yt-dlp
-  zoxide
-)
-
 FEDORA_PACKAGES=(
   cockpit
   cockpit-files
@@ -69,6 +47,7 @@ FEDORA_PACKAGES=(
   sbsigntools
   speech-dispatcher-utils
   twitter-twemoji-fonts
+  wiremix
   xdg-terminal-exec
 )
 
@@ -135,7 +114,7 @@ dnf5 makecache --refresh
 dnf5 distro-sync --skip-unavailable --allowerasing -y --repo='fedora-multimedia' "${NEGATIVO_OVERRIDES[@]}"
 dnf5 versionlock add "${NEGATIVO_OVERRIDES[@]}"
 
-PACKAGES=( "${CLI_PACKAGES[@]}" "${FEDORA_PACKAGES[@]}" "${NEGATIVO_PACKAGES[@]}" )
+PACKAGES=( "${FEDORA_PACKAGES[@]}" "${NEGATIVO_PACKAGES[@]}" )
 dnf5 install -y --enablerepo='fedora-multimedia' "${PACKAGES[@]}"
 
 dnf5 install -y --from-repo="docker-ce-stable" "${DOCKER_PACKAGES[@]}"
