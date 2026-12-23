@@ -42,6 +42,7 @@ FEDORA_PACKAGES=(
   google-noto-sans-cjk-fonts
   kate
   libayatana-appindicator-gtk3
+  lshw
   noctalia
   plasma-firewall
   sbsigntools
