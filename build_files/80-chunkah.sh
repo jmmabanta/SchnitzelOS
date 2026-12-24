@@ -24,6 +24,7 @@ setfattr -n user.update-interval -v "yearly" /usr/lib/systemd/system/sync-nvidia
 
 setfattr -n user.component -v "misc-tweaks" /usr/lib/bootc/kargs.d/00-zswap.toml
 setfattr -n user.component -v "misc-tweaks" /usr/lib/bootc/kargs.d/10-plymouth.toml
+setfattr -n user.component -v "misc-tweaks" /usr/lib/bootc/kargs.d/20-btrfs-compression.toml
 setfattr -n user.component -v "misc-tweaks" /usr/lib/systemd/system/bootc-enforce-sigpolicy.service
 setfattr -n user.component -v "misc-tweaks" /usr/lib/systemd/system/bootc-update-ca-trust.service
 setfattr -n user.component -v "misc-tweaks" /usr/lib/systemd/system/bootc-update-crypto-policies.service
