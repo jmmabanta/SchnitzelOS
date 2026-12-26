@@ -120,7 +120,10 @@ dnf5 distro-sync --skip-unavailable --allowerasing -y --repo='fedora-multimedia'
 dnf5 versionlock add "${NEGATIVO_OVERRIDES[@]}"
 
 PACKAGES=( "${FEDORA_PACKAGES[@]}" "${NEGATIVO_PACKAGES[@]}" )
-dnf5 install -y --enablerepo='fedora-multimedia' "${PACKAGES[@]}"
+dnf5 install -y \
+  --enablerepo='fedora-multimedia' \
+  --exclude='mangohud*' \
+"${PACKAGES[@]}"
 
 dnf5 install -y --from-repo="docker-ce-stable" "${DOCKER_PACKAGES[@]}"
 # Load iptable_nat module for docker-in-docker.
