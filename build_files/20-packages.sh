@@ -28,6 +28,7 @@ NEGATIVO_PACKAGES=(
   libfdk-aac
   libva-utils
   pipewire-libs-extra
+  steam
 )
 
 FEDORA_PACKAGES=(
@@ -66,7 +67,6 @@ TERRA_PACKAGES=(
   luciole
   noctalia-greeter
   scx-scheds
-  steam
   terra-mangohud
   umbriel
   uupd
